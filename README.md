@@ -1,5 +1,18 @@
 # PART B: PRACTICES
 
+## Course Management API
+
+The REST API is in `backend/`. Install its dependencies with `npm install` from
+that directory, copy `.env.example` to `.env`, and set `MONGODB_URI` to your
+MongoDB connection string. Start the API with `npm start`; it listens on port
+3000 by default (override with `PORT`).
+
+Course endpoints are rooted at `/api/courses`. They support creating, listing,
+reading, updating, and deleting courses, plus enrolling an existing student by
+`studentId` or creating/finding a student by email at
+`POST /api/courses/:id/students`. The data model and ERD export instructions are
+in [docs/analysis.txt](docs/analysis.txt).
+
 ## Project Objective
 
 The main objective is to develop a web application that facilitates the management of courses, students, instructors and schedules in a professional training center. The application must allow a smooth interaction between different users (administrators, instructors, students) and offer features to efficiently manage daily operations.

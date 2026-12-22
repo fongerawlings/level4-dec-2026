@@ -1,0 +1,37 @@
+Course Management Application - Data Analysis
+
+Entities and attributes
+
+Student
+- _id: MongoDB ObjectId, primary key
+- firstName: required string
+- lastName: required string
+- email: required, unique string
+- phone: optional string
+- courses: array of Course ObjectId references
+- createdAt, updatedAt: timestamps
+
+Course
+- _id: MongoDB ObjectId, primary key
+- title: required string
+- description: optional string
+- category: optional string
+- durationHours: optional number (minimum 1)
+- schedule: optional string
+- classroom: optional string
+- students: array of Student ObjectId references
+- createdAt, updatedAt: timestamps
+
+Relationship
+
+Student and Course have a many-to-many (M:N) relationship: a student can enroll
+in multiple courses, and a course can contain multiple students. The relationship
+is represented by the Student.courses and Course.students reference arrays; both
+arrays are updated when the enrollment endpoint is used.
+
+Exporting docs/analysis.png
+
+To create the ERD image, draw the Student and Course entities with the attributes
+above in diagrams.net (draw.io), connect them with an M:N relationship, then use
+File > Export as > PNG. Save the exported image in this repository as
+docs/analysis.png.
