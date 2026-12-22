@@ -1,15 +1,18 @@
 {
-  "name": "test1-set-2024",
+  "name": "course-management-application",
   "version": "1.0.0",
   "main": "main.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node main.js",
+    "dev": "node --watch main.js"
   },
   "keywords": [],
   "author": "Mr NJIFANDA",
   "license": "Apache-2.0",
   "description": "",
   "dependencies": {
-    "express": "^4.21.1"
+    "dotenv": "^16.4.7",
+    "express": "^4.21.1",
+    "mongoose": "^9.13.6"
   }
 }

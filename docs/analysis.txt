@@ -1,37 +1,28 @@
-Course Management Application - Data Analysis
+ENTITIES AND ATTRIBUTES
+(PK = primary key, FK = foreign key)
 
-Entities and attributes
+Category: _id (PK), name, description
+Instructor: _id (PK), firstName, lastName, email, phone, expertise
+Student: _id (PK), firstName, lastName, email, phone, dateOfBirth
+Course: _id (PK), title, description, duration, capacity, category (FK), instructor (FK)
+Classroom: _id (PK), name, capacity, location
+Schedule: _id (PK), course (FK), classroom (FK), startTime, endTime
+Enrollment: _id (PK), student (FK), course (FK), status, grade, rating, feedback, enrolledAt
 
-Student
-- _id: MongoDB ObjectId, primary key
-- firstName: required string
-- lastName: required string
-- email: required, unique string
-- phone: optional string
-- courses: array of Course ObjectId references
-- createdAt, updatedAt: timestamps
+RELATIONSHIPS
+Category 1 - N Course
+Instructor 1 - N Course (a course may have no instructor)
+Course 1 - N Schedule
+Classroom 1 - N Schedule
+Student 1 - N Enrollment
+Course 1 - N Enrollment
+Student M - N Course through Enrollment
 
-Course
-- _id: MongoDB ObjectId, primary key
-- title: required string
-- description: optional string
-- category: optional string
-- durationHours: optional number (minimum 1)
-- schedule: optional string
-- classroom: optional string
-- students: array of Student ObjectId references
-- createdAt, updatedAt: timestamps
+The Enrollment entity resolves the Student-Course M:N relationship. Each
+enrollment references one student and one course; students and courses may each
+have multiple enrollment records.
 
-Relationship
-
-Student and Course have a many-to-many (M:N) relationship: a student can enroll
-in multiple courses, and a course can contain multiple students. The relationship
-is represented by the Student.courses and Course.students reference arrays; both
-arrays are updated when the enrollment endpoint is used.
-
-Exporting docs/analysis.png
-
-To create the ERD image, draw the Student and Course entities with the attributes
-above in diagrams.net (draw.io), connect them with an M:N relationship, then use
-File > Export as > PNG. Save the exported image in this repository as
-docs/analysis.png.
+ER DIAGRAM
+The diagram is saved as docs/analysis.png. To export or update it, open the
+diagram in diagrams.net (draw.io), then choose File > Export as > PNG and save
+the result to docs/analysis.png.
